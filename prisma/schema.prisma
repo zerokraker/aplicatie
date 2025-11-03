@@ -1,0 +1,34 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Task {
+  id             Int      @id @default(autoincrement())
+  titlu          String
+  descriere      String?
+  prioritate     String
+  status         String
+  asignatLa      String?
+  dataCreare     DateTime @default(now())
+  dataLimita     DateTime?
+  createdBy      String?
+  necesitaPoza   Boolean  @default(false)
+  pozaFinalizare String?
+}
+
+model RegistruEntry {
+  id          Int      @id @default(autoincrement())
+  data        DateTime @default(now())
+  tip         String   // 'incasare' sau 'plata'
+  categorie   String
+  descriere   String?
+  suma        Float
+  metodaPlata String   // 'cash', 'card' etc.
+  operator    String?
+  createdAt   DateTime @default(now())
+}
